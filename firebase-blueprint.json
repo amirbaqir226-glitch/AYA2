@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences, robot name, voice gender, and dialect profile",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "robotName": { "type": "string" },
+        "robotGender": { "type": "string", "enum": ["FEMALE", "MALE"] },
+        "userGender": { "type": "string", "enum": ["MALE", "FEMALE"] },
+        "dialect": { "type": "string", "enum": ["IRAQI", "MSA", "GULF", "LEVANTINE", "EGYPTIAN", "ENGLISH"] },
+        "customInstructions": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "robotName", "robotGender", "userGender", "dialect", "customInstructions", "createdAt", "updatedAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Daily, project, or heavy/hard task managed by the user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "details": { "type": "string" },
+        "category": { "type": "string", "enum": ["DAILY", "PROJECT", "HEAVY"] },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+        "completed": { "type": "boolean" },
+        "timerMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "title", "details", "category", "priority", "completed", "timerMinutes", "createdAt", "updatedAt"]
+    },
+    "LivingCharacter": {
+      "title": "LivingCharacter",
+      "description": "Custom AI or user avatar character with life-sim stats",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "personality": { "type": "string" },
+        "dialect": { "type": "string" },
+        "gender": { "type": "string", "enum": ["FEMALE", "MALE"] },
+        "userSelf": { "type": "boolean" },
+        "hunger": { "type": "integer" },
+        "thirst": { "type": "integer" },
+        "happiness": { "type": "integer" },
+        "energy": { "type": "integer" },
+        "level": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "mood": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "name", "role", "personality", "dialect", "gender", "userSelf", "hunger", "thirst", "happiness", "energy", "level", "xp", "mood", "createdAt", "updatedAt"]
+    },
+    "ChatMessageRecord": {
+      "title": "ChatMessageRecord",
+      "description": "Synced conversation message between user and AYA",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sender": { "type": "string", "enum": ["USER", "ASSISTANT", "SYSTEM"] },
+        "text": { "type": "string" },
+        "mode": { "type": "string", "enum": ["CHAT", "HEAVY", "TREND", "GAME"] },
+        "attachmentName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "sender", "text", "mode", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and dynamic robot preferences"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "User-scoped daily, project, and heavy tasks"
+    },
+    "/users/{userId}/characters/{characterId}": {
+      "schema": { "$ref": "#/entities/LivingCharacter" },
+      "description": "User-scoped living characters and user self-avatar"
+    },
+    "/users/{userId}/chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessageRecord" },
+      "description": "User-scoped chat history across assistant modes"
+    }
+  }
+}

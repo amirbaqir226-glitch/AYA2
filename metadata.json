@@ -1,0 +1,6 @@
+{
+  "name": "AYA",
+  "description": "Arabic-first AI voice assistant with dynamic robot naming, voice gender switching, living floating characters, room trends, tasks, games, and device control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

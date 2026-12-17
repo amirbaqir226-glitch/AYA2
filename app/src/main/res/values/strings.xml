@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">AYA</string>
+    <string name="tab_hub">الاستوديو</string>
+    <string name="tab_tasks">المهام</string>
+    <string name="tab_heavy">المهام الصعبة</string>
+    <string name="guest_mode_label">وضع الضيف (محلي)</string>
+    <string name="sign_in_google">تسجيل الدخول عبر Google</string>
+    <string name="floating_channel_name">شخصية آية العائمة</string>
+    <string name="floating_channel_desc">عرض الشخصية التفاعلية العائمة على الشاشة</string>
+</resources>
